@@ -72,11 +72,19 @@ const topCategories = buildDirectory()
 
   <div class="footer-bottom">
     <p>&copy; {new Date().getFullYear()} TestPrepPilot. All rights reserved.</p>
+    <p class="footer-trademark">
+      TestPrepPilot is an independent study resource. Exam names, certification names and other
+      trademarks mentioned on this site belong to their respective owners and are used only to
+      identify the exams we write about. We are not affiliated with, endorsed by or sponsored by
+      any certification body, testing organization or exam provider, and we do not issue any
+      certificate or credential.
+    </p>
   </div>
 </footer>
 
 <style>
   .footer-column--wide .field-list { columns: 2; column-gap: 2rem; }
+  .footer-trademark { max-width: 72ch; margin: 0.5rem auto 0; font-size: 0.8rem; line-height: 1.5; opacity: 0.8; }
   @media (max-width: 700px) {
     .footer-column--wide .field-list { columns: 1; }
   }

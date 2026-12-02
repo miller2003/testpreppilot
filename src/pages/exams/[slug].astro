@@ -421,6 +421,16 @@ if (hasPrep) {
 // them and the intended keyword tail never rendered in the SERP.
 // Hand-written overrides (src/data/seoOverrides.mjs) win over the template.
 const seo = seoOverrides[`exams/${exam.slug}`] || null;
+
+// Trademark notice for exam brands whose owners actively police the name
+// (ServSafe: Brandshield / Cloudflare complaint 99e403a7e0d0cbf9, 2026-12).
+const trademarkNotice = exam.slug.startsWith('servsafe-')
+  ? {
+      mark: 'ServSafe®',
+      owner: 'the National Restaurant Association',
+      official: 'servsafe.com'
+    }
+  : null;
 const metaDescription = seo?.description || clampMeta(
   mode === 'not-offered'
     ? `${exam.stateName} does not issue a state-level ${dossier.name.toLowerCase()}. Here is what applies instead, plus the ${offeringCount} states that do license it.`
@@ -647,6 +657,14 @@ const articleSchema = {
       <h1>{exam.name}</h1>
       <p class="lede">{exam.blurb}</p>
       <AuthorByline author={depth?.author} lastReviewed={depth?.lastReviewed} placement="hero" />
+      {trademarkNotice && (
+        <p class="eg-trademark">
+          Unofficial guide. {trademarkNotice.mark} is a registered trademark of {trademarkNotice.owner}.
+          TestPrepPilot is not affiliated with, endorsed by or sponsored by {trademarkNotice.owner} and
+          does not issue this certificate. Official training and exams are offered through{' '}
+          {trademarkNotice.official}.
+        </p>
+      )}
 
       {mode === 'researched' && (
         <div class="eg-badges">
@@ -1535,6 +1553,7 @@ const articleSchema = {
   .eg-hero .lede { font-size: 1.25rem; color: var(--muted); max-width: 760px; line-height: 1.7; margin: 0; }
 
   .eg-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.5rem; }
+  .eg-trademark { font-size: 0.85rem; color: var(--muted); max-width: 760px; line-height: 1.55; margin: 0.9rem 0 0; padding-left: 0.75rem; border-left: 2px solid var(--border, currentColor); }
   .eg-badge { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.4rem 0.8rem; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); color: var(--muted); }
   .eg-badge-ok { border-color: var(--accent-mint, #10b981); color: #0b7a5b; background: #ecfdf5; }
   .eg-badge-compact { border-color: #6366f1; color: #4338ca; background: #eef2ff; }
